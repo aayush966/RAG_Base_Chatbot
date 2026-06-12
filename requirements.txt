@@ -1,6 +1,8 @@
-openai
 faiss-cpu
 numpy
+scikit-learn
 python-dotenv
-sentence-transformers
-torch
+stripe
+flask
+flask-cors
+google-genai

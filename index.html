@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LogiCore – 3PL Warehousing & Fulfillment</title>
+  <title>Shipcube – 3PL Warehousing & Fulfillment</title>
   <link
     href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
     rel="stylesheet"
@@ -762,6 +762,133 @@
       border: 2px solid var(--bg);
     }
 
+    /* ─── Pricing ──────────────────────────────────────────── */
+    .pricing {
+      max-width: 1200px;
+      margin: 80px auto;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .pricing .section-heading,
+    .pricing .section-desc,
+    .pricing .section-label { text-align: center; max-width: 100%; margin-left: auto; margin-right: auto; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+      align-items: start;
+    }
+
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px 32px;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .pricing-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+    .pricing-card.featured {
+      border-color: #f5c518;
+      box-shadow: 0 0 0 2px #f5c518, var(--shadow);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #f5c518;
+      color: #0d1b3e;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 16px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+
+    .plan-price {
+      margin-bottom: 28px;
+    }
+
+    .plan-amount {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .plan-period {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .plan-features {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plan-features li {
+      font-size: 0.875rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .plan-features li.muted { color: var(--muted); }
+
+    .btn-plan {
+      width: 100%;
+      padding: 13px 0;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), transform 0.15s;
+    }
+
+    .btn-plan:hover {
+      background: var(--border);
+      transform: translateY(-1px);
+    }
+
+    .btn-plan.featured {
+      background: #f5c518;
+      border-color: #f5c518;
+      color: #0d1b3e;
+    }
+
+    .btn-plan.featured:hover { background: #d4a800; border-color: #d4a800; }
+
+    .btn-plan:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    @media (max-width: 900px) {
+      .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+    }
+
     /* ─── Footer ────────────────────────────────────────────── */
     .footer {
       background: var(--surface);
@@ -847,13 +974,14 @@
           <rect x="9" y="12" width="6" height="9" fill="#f5c518" rx="1"/>
         </svg>
       </div>
-      Logi<span>Core</span>
+      <span>Shipcube</span>
     </a>
 
     <!-- Desktop Nav Links -->
     <ul class="nav-links">
       <li><a href="#" class="active">Home</a></li>
       <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
 
@@ -886,6 +1014,7 @@
   <div class="mobile-menu" id="mobile-menu">
     <a href="#">Home</a>
     <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
     <a href="#contact">Contact</a>
     <button class="btn-demo" style="align-self:flex-start;margin-top:8px;" onclick="openChat()">Book a Demo</button>
   </div>
@@ -1021,13 +1150,85 @@
 
 
 <!-- ═══════════════════════════════════════════════════════════ -->
+<!--  PRICING                                                      -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="pricing" id="pricing">
+  <div class="section-label">Transparent Pricing</div>
+  <h2 class="section-heading">Simple plans, no surprises</h2>
+  <p class="section-desc">
+    Pick the plan that fits your volume. Upgrade or cancel any time.
+  </p>
+
+  <div class="pricing-grid">
+
+    <!-- Starter -->
+    <div class="pricing-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price"><span class="plan-amount">$299</span><span class="plan-period">/mo</span></div>
+      <ul class="plan-features">
+        <li>✓ Up to 500 orders/mo</li>
+        <li>✓ 1,000 sq ft storage</li>
+        <li>✓ Standard pick & pack</li>
+        <li>✓ Email support</li>
+        <li class="muted">✗ Custom packaging</li>
+        <li class="muted">✗ Dedicated account manager</li>
+      </ul>
+      <button
+        class="btn-plan"
+        data-price-id="REPLACE_WITH_STRIPE_STARTER_PRICE_ID"
+        onclick="startCheckout(this)">
+        Get Started
+      </button>
+    </div>
+
+    <!-- Growth (featured) -->
+    <div class="pricing-card featured">
+      <div class="plan-badge">Most Popular</div>
+      <div class="plan-name">Growth</div>
+      <div class="plan-price"><span class="plan-amount">$799</span><span class="plan-period">/mo</span></div>
+      <ul class="plan-features">
+        <li>✓ Up to 2,500 orders/mo</li>
+        <li>✓ 5,000 sq ft storage</li>
+        <li>✓ Priority pick & pack</li>
+        <li>✓ Custom packaging</li>
+        <li>✓ Chat & email support</li>
+        <li class="muted">✗ Dedicated account manager</li>
+      </ul>
+      <button
+        class="btn-plan featured"
+        data-price-id="REPLACE_WITH_STRIPE_GROWTH_PRICE_ID"
+        onclick="startCheckout(this)">
+        Get Started
+      </button>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="pricing-card">
+      <div class="plan-name">Enterprise</div>
+      <div class="plan-price"><span class="plan-amount">Custom</span></div>
+      <ul class="plan-features">
+        <li>✓ Unlimited orders</li>
+        <li>✓ Dedicated warehouse space</li>
+        <li>✓ White-label fulfillment</li>
+        <li>✓ Custom packaging</li>
+        <li>✓ Dedicated account manager</li>
+        <li>✓ SLA guarantees</li>
+      </ul>
+      <button class="btn-plan" onclick="openChat()">Talk to Sales</button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
 <!--  FOOTER                                                      -->
 <!-- ═══════════════════════════════════════════════════════════ -->
 <footer class="footer" id="contact">
   <p>
-    <strong>LogiCore</strong> · 3PL Warehousing & Fulfillment ·
-    <a href="mailto:hello@logicore.com" style="color:#f5c518;">hello@logicore.com</a>
-    · © 2025 LogiCore Inc. All rights reserved.
+    <strong>Shipcube</strong> · 3PL Warehousing & Fulfillment ·
+    <a href="mailto:hello@shipcube.com" style="color:#f5c518;">hello@shipcube.com</a>
+    · © 2025 Shipcube Inc. All rights reserved.
   </p>
 </footer>
 
@@ -1202,7 +1403,7 @@
 
       if (!initialized) {
         initialized = true;
-        addBotMsg("Hi there! 👋 Welcome to LogiCore. How can I help you today?");
+        addBotMsg("Hi there! 👋 Welcome to shipcube. How can I help you today?");
         addOptions();
       }
     } else {
@@ -1319,6 +1520,38 @@
   setTimeout(() => {
     if (!isOpen) chatBadge.style.display = 'flex';
   }, 2000);
+
+  /* ─── Stripe Checkout ────────────────────────────────── */
+  async function startCheckout(btn) {
+    const priceId = btn.dataset.priceId;
+    if (!priceId || priceId.startsWith('REPLACE_')) {
+      alert('This plan is not yet configured. Please contact hello@shipcube.com to subscribe.');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Redirecting…';
+
+    try {
+      const res = await fetch('http://127.0.0.1:5000/create-checkout-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ priceId }),
+      });
+      const data = await res.json();
+      if (data.url) {
+        window.location.href = data.url;
+      } else {
+        alert('Could not start checkout: ' + (data.error || 'Unknown error'));
+        btn.disabled = false;
+        btn.textContent = 'Get Started';
+      }
+    } catch {
+      alert('Connection error. Please try again.');
+      btn.disabled = false;
+      btn.textContent = 'Get Started';
+    }
+  }
 </script>
 
 </body>
