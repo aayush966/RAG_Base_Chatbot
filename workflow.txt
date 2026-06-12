@@ -1,0 +1,9 @@
+User Question
+   ↓
+TF-IDF Vector (offline)
+   ↓
+FAISS Search
+   ↓
+Relevant Context
+   ↓
+Gemini API (Answer Generation)

@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font-size="base">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogiCore – 3PL Warehousing & Fulfillment</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* ─── CSS Variables ─────────────────────────────────────── */
+    :root {
+      --bg:          #f4f6f9;
+      --surface:     #ffffff;
+      --surface-alt: #eef1f5;
+      --navy:        #0d1b3e;
+      --navy-light:  #1a3060;
+      --yellow:      #f5c518;
+      --yellow-dark: #d4a800;
+      --text:        #1a1a2e;
+      --muted:       #6b7280;
+      --border:      #e2e8f0;
+      --shadow:      0 4px 24px rgba(13,27,62,0.10);
+      --shadow-lg:   0 8px 40px rgba(13,27,62,0.15);
+      --radius:      12px;
+      --radius-lg:   20px;
+      --fs-base:     1rem;          /* toggled via JS */
+      --transition:  0.3s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg:          #0d1117;
+      --surface:     #161b22;
+      --surface-alt: #1e2530;
+      --navy:        #e2e8f0;
+      --navy-light:  #c9d1d9;
+      --text:        #e2e8f0;
+      --muted:       #8b949e;
+      --border:      #30363d;
+      --shadow:      0 4px 24px rgba(0,0,0,0.4);
+      --shadow-lg:   0 8px 40px rgba(0,0,0,0.5);
+    }
+
+    [data-font-size="sm"]  { --fs-base: 0.875rem; }
+    [data-font-size="base"]{ --fs-base: 1rem;     }
+    [data-font-size="lg"]  { --fs-base: 1.125rem; }
+
+    /* ─── Reset & Base ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      font-size: var(--fs-base);
+      background: var(--bg);
+      color: var(--text);
+      transition: background var(--transition), color var(--transition);
+      min-height: 100vh;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── Navbar ────────────────────────────────────────────── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(13,27,62,0.07);
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--navy-light);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    [data-theme="dark"] .logo-icon { background: #f5c518; }
+
+    .logo-icon svg { width: 20px; height: 20px; }
+
+    .logo-text span { color: #f5c518; }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      margin-left: 16px;
+    }
+
+    .nav-links a {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.925rem;
+      color: var(--muted);
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+
+    /* Spacer */
+    .nav-spacer { flex: 1; }
+
+    /* Controls */
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .font-toggle {
+      display: flex;
+      align-items: center;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .font-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px 10px;
+      font-family: 'Poppins', sans-serif;
+      color: var(--muted);
+      font-weight: 600;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .font-btn:hover { background: var(--border); color: var(--text); }
+    .font-btn.sm { font-size: 0.7rem; }
+    .font-btn.lg { font-size: 1rem; }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .icon-btn:hover { background: var(--border); }
+
+    .btn-demo {
+      background: #f5c518;
+      color: #0d1b3e;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background var(--transition), transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-demo:hover { background: #d4a800; transform: translateY(-1px); }
+
+    /* Mobile hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      border: none;
+      background: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* ─── Hero ──────────────────────────────────────────────── */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 96px 24px 64px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 28px;
+      box-shadow: 0 2px 8px rgba(13,27,62,0.06);
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: #f5c518;
+      border-radius: 50%;
+    }
+
+    .hero-heading {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--text);
+      max-width: 820px;
+      margin-bottom: 24px;
+    }
+
+    .hero-heading .highlight {
+      position: relative;
+      display: inline;
+      color: var(--text);
+    }
+
+    .hero-heading .highlight::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 4px;
+      width: 100%;
+      height: 12px;
+      background: #f5c518;
+      opacity: 0.45;
+      border-radius: 4px;
+      z-index: -1;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: #f5c518;
+      color: #0d1b3e;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background var(--transition), transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 14px rgba(245,197,24,0.35);
+    }
+
+    .btn-primary:hover {
+      background: #d4a800;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(245,197,24,0.45);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition), transform 0.15s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--navy-light);
+      background: var(--surface-alt);
+      transform: translateY(-2px);
+    }
+
+    /* Hero graphic strip */
+    .hero-strip {
+      margin-top: 60px;
+      width: 100%;
+      max-width: 900px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      box-shadow: var(--shadow);
+      flex-wrap: wrap;
+    }
+
+    .strip-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .strip-icon {
+      width: 44px;
+      height: 44px;
+      background: #f5c518;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .strip-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .strip-value {
+      font-size: 0.925rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* ─── Stats ─────────────────────────────────────────────── */
+    .stats {
+      background: var(--navy-light);
+      padding: 64px 24px;
+      margin-top: 0;
+      transition: background var(--transition);
+    }
+
+    [data-theme="dark"] .stats { background: #161b22; border-top: 1px solid var(--border); }
+
+    .stats-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 32px 20px;
+      position: relative;
+    }
+
+    .stat-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 25%;
+      height: 50%;
+      width: 1px;
+      background: rgba(255,255,255,0.15);
+    }
+
+    [data-theme="dark"] .stat-item:not(:last-child)::after { background: var(--border); }
+
+    .stat-number {
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 900;
+      color: #f5c518;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    [data-theme="dark"] .stat-label { color: var(--muted); }
+
+    /* ─── Services Preview ──────────────────────────────────── */
+    .services {
+      max-width: 1200px;
+      margin: 80px auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f5c518;
+      margin-bottom: 12px;
+    }
+
+    .section-heading {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: var(--text);
+      max-width: 500px;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.8;
+      font-size: 0.95rem;
+      margin-bottom: 48px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      cursor: default;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: #f5c518;
+    }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .service-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ─── Floating Chat Widget ──────────────────────────────── */
+    .chat-widget {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    /* Chat window */
+    .chat-window {
+      width: 360px;
+      height: 520px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform-origin: bottom right;
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), opacity 0.25s ease;
+    }
+
+    .chat-window.collapsed {
+      transform: scale(0.7);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Chat header */
+    .chat-head {
+      background: #0d1b3e;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    [data-theme="dark"] .chat-head { background: #1e2a40; }
+
+    .chat-avatar {
+      width: 40px;
+      height: 40px;
+      background: #f5c518;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .chat-head-info { flex: 1; }
+
+    .chat-head-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .chat-head-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.65);
+      margin-top: 2px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: #22c55e;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .chat-close-btn {
+      background: rgba(255,255,255,0.12);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .chat-close-btn:hover { background: rgba(255,255,255,0.25); }
+
+    /* Message area */
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .chat-messages::-webkit-scrollbar { width: 4px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .msg {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 0.855rem;
+      line-height: 1.55;
+      animation: msgIn 0.2s ease;
+    }
+
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0);   }
+    }
+
+    .msg.bot {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 4px 16px 16px 16px;
+      align-self: flex-start;
+    }
+
+    .msg.user {
+      background: #0d1b3e;
+      color: #fff;
+      border-radius: 16px 4px 16px 16px;
+      align-self: flex-end;
+    }
+
+    [data-theme="dark"] .msg.user { background: #1e3a6e; }
+
+    .msg.typing { color: var(--muted); font-style: italic; }
+
+    /* Quick option chips */
+    .quick-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 4px 0 8px;
+      align-self: flex-start;
+    }
+
+    .quick-chip {
+      background: var(--surface);
+      border: 1.5px solid #f5c518;
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.775rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .quick-chip:hover { background: #f5c518; color: #0d1b3e; }
+
+    /* Input area */
+    .chat-input-area {
+      border-top: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: var(--surface);
+    }
+
+    .chat-input {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.855rem;
+      background: var(--surface-alt);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .chat-input:focus { border-color: #f5c518; }
+
+    .chat-send-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #0d1b3e;
+      border: none;
+      color: #f5c518;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.15s;
+      flex-shrink: 0;
+    }
+
+    .chat-send-btn:hover { background: #1a3060; transform: scale(1.05); }
+
+    [data-theme="dark"] .chat-send-btn { background: #1e3a6e; }
+
+    /* Floating toggle button */
+    .chat-toggle-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #0d1b3e;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(13,27,62,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .chat-toggle-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 28px rgba(13,27,62,0.45);
+    }
+
+    .chat-toggle-btn svg { width: 26px; height: 26px; }
+
+    .chat-badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 18px;
+      height: 18px;
+      background: #f5c518;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #0d1b3e;
+      border: 2px solid var(--bg);
+    }
+
+    /* ─── Footer ────────────────────────────────────────────── */
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.825rem;
+    }
+
+    .footer strong { color: var(--text); }
+
+    /* ─── Mobile Nav Drawer ─────────────────────────────────── */
+    .mobile-menu {
+      display: none;
+      position: absolute;
+      top: 70px;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 8px 24px rgba(13,27,62,0.1);
+      z-index: 99;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 500;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .mobile-menu a:hover { background: var(--surface-alt); }
+
+    /* ─── Responsive ────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .btn-demo { display: none; }
+
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2)::after { display: none; }
+
+      .hero-strip { padding: 20px 24px; justify-content: center; }
+
+      .chat-window { width: 320px; height: 480px; }
+    }
+
+    @media (max-width: 520px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item::after { display: none !important; }
+
+      .chat-widget { bottom: 16px; right: 16px; }
+      .chat-window { width: calc(100vw - 32px); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  NAVBAR                                                      -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<header class="navbar">
+  <nav class="nav-inner">
+
+    <!-- Logo -->
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 9L12 3L21 9V20C21 20.55 20.55 21 20 21H4C3.45 21 3 20.55 3 20V9Z"
+                stroke="#f5c518" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="9" y="12" width="6" height="9" fill="#f5c518" rx="1"/>
+        </svg>
+      </div>
+      Logi<span>Core</span>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-spacer"></div>
+
+    <!-- Controls -->
+    <div class="nav-controls">
+
+      <!-- Font Size Toggle -->
+      <div class="font-toggle" title="Adjust font size">
+        <button class="font-btn sm" id="font-dec" title="Decrease font">A−</button>
+        <button class="font-btn lg" id="font-inc" title="Increase font">A+</button>
+      </div>
+
+      <!-- Dark Mode Toggle -->
+      <button class="icon-btn" id="theme-toggle" title="Toggle dark mode">🌙</button>
+
+      <!-- Book a Demo -->
+      <button class="btn-demo" onclick="openChat()">Book a Demo</button>
+    </div>
+
+    <!-- Hamburger -->
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#">Home</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+    <button class="btn-demo" style="align-self:flex-start;margin-top:8px;" onclick="openChat()">Book a Demo</button>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  HERO                                                        -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="hero" id="home">
+
+  <div class="hero-tag">3PL · WAREHOUSING · FULFILLMENT</div>
+
+  <h1 class="hero-heading">
+    Fulfillment that scales<br>
+    <span class="highlight">as fast as you do.</span>
+  </h1>
+
+  <p class="hero-desc">
+    From warehousing and pick & pack to last-mile shipping — we handle your entire
+    fulfillment operation so you can focus on growing your brand.
+  </p>
+
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="openChat()">Get a Quote</button>
+    <button class="btn-secondary" onclick="openChat()">Book a Call</button>
+  </div>
+
+  <!-- Service strip -->
+  <div class="hero-strip">
+    <div class="strip-item">
+      <div class="strip-icon">🏭</div>
+      <div>
+        <div class="strip-label">Storage</div>
+        <div class="strip-value">Warehousing</div>
+      </div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">📦</div>
+      <div>
+        <div class="strip-label">Preparation</div>
+        <div class="strip-value">Pick & Pack</div>
+      </div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">🚚</div>
+      <div>
+        <div class="strip-label">Delivery</div>
+        <div class="strip-value">Fast Shipping</div>
+      </div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">🔄</div>
+      <div>
+        <div class="strip-label">Hassle-free</div>
+        <div class="strip-value">Returns</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  STATS                                                       -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-number" data-target="500">0</div>
+      <div class="stat-label">K+ SQ FT Warehouse</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" data-target="6">0</div>
+      <div class="stat-label">Global Locations</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" data-target="100">0</div>
+      <div class="stat-label">K+ Customers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" data-raw="99%">99%</div>
+      <div class="stat-label">Order Accuracy</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  SERVICES                                                    -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="services" id="services">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-heading">End-to-end logistics, built for growth</h2>
+  <p class="section-desc">
+    Every service you need under one roof — from the moment an order is placed
+    to the second it reaches your customer's door.
+  </p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🏭</div>
+      <div class="service-title">Warehousing</div>
+      <p class="service-desc">Secure, climate-controlled storage facilities with real-time inventory tracking and dedicated rack space.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📦</div>
+      <div class="service-title">Pick & Pack</div>
+      <p class="service-desc">Accurate picking, branded packaging, and quality-checked packing with 99% order accuracy guaranteed.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚚</div>
+      <div class="service-title">Fast Shipping</div>
+      <p class="service-desc">Same-day dispatch with multi-carrier integrations. Reach your customers in 1–3 business days, nationwide.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌍</div>
+      <div class="service-title">Global Fulfillment</div>
+      <p class="service-desc">Ship internationally with ease using our 6 global fulfillment centers and customs-cleared logistics network.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔄</div>
+      <div class="service-title">Returns Management</div>
+      <p class="service-desc">Seamless reverse logistics — inspect, restock, or dispose of returns automatically on your behalf.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <div class="service-title">Real-Time Analytics</div>
+      <p class="service-desc">Live dashboard for inventory levels, order status, shipping performance, and cost breakdowns — all in one place.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  FOOTER                                                      -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<footer class="footer" id="contact">
+  <p>
+    <strong>LogiCore</strong> · 3PL Warehousing & Fulfillment ·
+    <a href="mailto:hello@logicore.com" style="color:#f5c518;">hello@logicore.com</a>
+    · © 2025 LogiCore Inc. All rights reserved.
+  </p>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  FLOATING CHAT WIDGET                                        -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div class="chat-widget" id="chat-widget">
+
+  <!-- Chat Window -->
+  <div class="chat-window collapsed" id="chat-window">
+
+    <!-- Header -->
+    <div class="chat-head">
+      <div class="chat-avatar">🤖</div>
+      <div class="chat-head-info">
+        <div class="chat-head-name">LogiCore Support</div>
+        <div class="chat-head-status">
+          <span class="status-dot"></span>
+          We're online — reply in seconds
+        </div>
+      </div>
+      <button class="chat-close-btn" id="chat-close" title="Close chat">✕</button>
+    </div>
+
+    <!-- Messages -->
+    <div class="chat-messages" id="chat-messages"></div>
+
+    <!-- Input -->
+    <div class="chat-input-area">
+      <input
+        class="chat-input"
+        id="chat-input"
+        type="text"
+        placeholder="Ask about warehousing, shipping…"
+        autocomplete="off"
+      />
+      <button class="chat-send-btn" id="chat-send" title="Send">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 2L11 13" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Toggle Button -->
+  <button class="chat-toggle-btn" id="chat-toggle" title="Open chat">
+    <!-- Chat icon -->
+    <svg id="icon-chat" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M21 15C21 15.55 20.55 16 20 16H7L3 20V4C3 3.45 3.45 3 4 3H20C20.55 3 21 3.45 21 4V15Z"
+            stroke="#f5c518" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+    <!-- Close X icon (hidden by default) -->
+    <svg id="icon-close" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:none;">
+      <path d="M18 6L6 18M6 6L18 18" stroke="#f5c518" stroke-width="2.5"
+            stroke-linecap="round"/>
+    </svg>
+    <span class="chat-badge" id="chat-badge">1</span>
+  </button>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  JAVASCRIPT                                                  -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<script>
+  /* ─── Theme Toggle ────────────────────────────────────── */
+  const html = document.documentElement;
+  const themeBtn = document.getElementById('theme-toggle');
+  const saved = localStorage.getItem('lc-theme') || 'light';
+  setTheme(saved);
+
+  themeBtn.addEventListener('click', () => {
+    const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    localStorage.setItem('lc-theme', next);
+  });
+
+  function setTheme(t) {
+    html.dataset.theme = t;
+    themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+  }
+
+  /* ─── Font Size Toggle ────────────────────────────────── */
+  const sizes = ['sm', 'base', 'lg'];
+  let szIdx = 1;
+  const savedSz = localStorage.getItem('lc-font');
+  if (savedSz) { szIdx = sizes.indexOf(savedSz); if (szIdx < 0) szIdx = 1; }
+  html.dataset.fontSize = sizes[szIdx];
+
+  document.getElementById('font-dec').addEventListener('click', () => {
+    if (szIdx > 0) { szIdx--; applyFont(); }
+  });
+  document.getElementById('font-inc').addEventListener('click', () => {
+    if (szIdx < sizes.length - 1) { szIdx++; applyFont(); }
+  });
+
+  function applyFont() {
+    html.dataset.fontSize = sizes[szIdx];
+    localStorage.setItem('lc-font', sizes[szIdx]);
+  }
+
+  /* ─── Hamburger / Mobile Menu ─────────────────────────── */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+
+  // Close on link click
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  /* ─── Stats Counter Animation ─────────────────────────── */
+  const statNums = document.querySelectorAll('.stat-number[data-target]');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.target, 10);
+      const suffix = el.dataset.target >= 100 ? 'K+' : (el.dataset.target == 6 ? '' : '');
+      let start = 0;
+      const duration = 1400;
+      const step = Math.ceil(target / (duration / 16));
+      const timer = setInterval(() => {
+        start = Math.min(start + step, target);
+        el.textContent = start + (target >= 100 ? 'K+' : '');
+        if (start >= target) clearInterval(timer);
+      }, 16);
+      observer.unobserve(el);
+    });
+  }, { threshold: 0.4 });
+
+  statNums.forEach(el => observer.observe(el));
+
+  /* ─── Chat Widget ─────────────────────────────────────── */
+  const chatWindow   = document.getElementById('chat-window');
+  const chatToggle   = document.getElementById('chat-toggle');
+  const chatClose    = document.getElementById('chat-close');
+  const chatMessages = document.getElementById('chat-messages');
+  const chatInput    = document.getElementById('chat-input');
+  const chatSend     = document.getElementById('chat-send');
+  const chatBadge    = document.getElementById('chat-badge');
+  const iconChat     = document.getElementById('icon-chat');
+  const iconClose    = document.getElementById('icon-close');
+
+  let isOpen = false;
+  let initialized = false;
+
+  chatToggle.addEventListener('click', () => toggleChat());
+  chatClose.addEventListener('click',  () => toggleChat(false));
+
+  function openChat() { toggleChat(true); }
+
+  function toggleChat(force) {
+    isOpen = (force !== undefined) ? force : !isOpen;
+
+    if (isOpen) {
+      chatWindow.classList.remove('collapsed');
+      iconChat.style.display  = 'none';
+      iconClose.style.display = 'block';
+      chatBadge.style.display = 'none';
+      chatInput.focus();
+
+      if (!initialized) {
+        initialized = true;
+        addBotMsg("Hi there! 👋 Welcome to LogiCore. How can I help you today?");
+        addOptions();
+      }
+    } else {
+      chatWindow.classList.add('collapsed');
+      iconChat.style.display  = 'block';
+      iconClose.style.display = 'none';
+    }
+  }
+
+  /* Add a bot message bubble */
+  function addBotMsg(text) {
+    const div = document.createElement('div');
+    div.className = 'msg bot';
+    div.textContent = text;
+    chatMessages.appendChild(div);
+    scrollDown();
+  }
+
+  /* Add a user message bubble */
+  function addUserMsg(text) {
+    const div = document.createElement('div');
+    div.className = 'msg user';
+    div.textContent = text;
+    chatMessages.appendChild(div);
+    scrollDown();
+  }
+
+  /* Add typing indicator */
+  function addTyping() {
+    const div = document.createElement('div');
+    div.className = 'msg bot typing';
+    div.id = 'typing-indicator';
+    div.textContent = 'Typing…';
+    chatMessages.appendChild(div);
+    scrollDown();
+    return div;
+  }
+
+  function removeTyping() {
+    const el = document.getElementById('typing-indicator');
+    if (el) el.remove();
+  }
+
+  /* Quick option chips */
+  function addOptions() {
+    const wrap = document.createElement('div');
+    wrap.className = 'quick-options';
+    wrap.id = 'quick-options';
+
+    const opts = [
+      { label: '📦 Get a Quote',   msg: 'I want to get a quote for fulfillment services.' },
+      { label: '🚚 Track my Order', msg: 'How do I track my order?' },
+      { label: '🏭 Warehousing',    msg: 'Tell me about your warehousing options.' },
+      { label: '📞 Talk to Sales',  msg: 'I would like to talk to your sales team.' },
+    ];
+
+    opts.forEach(o => {
+      const btn = document.createElement('button');
+      btn.className = 'quick-chip';
+      btn.textContent = o.label;
+      btn.onclick = () => {
+        document.getElementById('quick-options')?.remove();
+        sendMessage(o.msg);
+      };
+      wrap.appendChild(btn);
+    });
+
+    chatMessages.appendChild(wrap);
+    scrollDown();
+  }
+
+  /* Send a message (optionally with preset text) */
+  async function sendMessage(preset) {
+    const text = preset || chatInput.value.trim();
+    if (!text) return;
+
+    addUserMsg(text);
+    chatInput.value = '';
+
+    const typing = addTyping();
+
+    try {
+      const res = await fetch('http://127.0.0.1:5000/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text }),
+      });
+
+      removeTyping();
+
+      if (!res.ok) throw new Error('Server error');
+      const data = await res.json();
+      addBotMsg(data.answer);
+
+    } catch (err) {
+      removeTyping();
+      addBotMsg("Sorry, I'm having trouble connecting right now. Please try again shortly.");
+    }
+  }
+
+  function scrollDown() {
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  /* Send on Enter */
+  chatInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') sendMessage();
+  });
+
+  /* Send on button click */
+  chatSend.addEventListener('click', () => sendMessage());
+
+  /* Show badge on load */
+  setTimeout(() => {
+    if (!isOpen) chatBadge.style.display = 'flex';
+  }, 2000);
+</script>
+
+</body>
+</html>
